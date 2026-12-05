@@ -1,0 +1,43 @@
+{
+  "project": "Project Alpha — Data Center, Mumbai",
+  "note": "Sample project data created by the SiteEye team for the Kaya AI Grand Challenge (Track 02). All vendors, models and quantities are realistic but fictional sample data.",
+  "purchase_orders": [
+    {
+      "po_id": "PO-1042",
+      "vendor": "Kirloskar Chhindwara",
+      "expected_date": "2026-12-04",
+      "laydown_area": "Laydown Area A (Gate 2)",
+      "line_items": [
+        {"line": 1, "description": "Diesel Generator 2000 kVA", "model": "Kirloskar KGC-2000", "qty": 1, "unit": "nos"},
+        {"line": 2, "description": "AMF Panel 2000 kVA", "model": "Kirloskar AMF-2000", "qty": 1, "unit": "nos"}
+      ]
+    },
+    {
+      "po_id": "PO-1043",
+      "vendor": "Siemens Ltd",
+      "expected_date": "2026-12-04",
+      "laydown_area": "Laydown Area A (Gate 2)",
+      "line_items": [
+        {"line": 1, "description": "Switchgear 11kV 2500A", "model": "Siemens 8DJ20", "qty": 2, "unit": "nos"}
+      ]
+    },
+    {
+      "po_id": "PO-1044",
+      "vendor": "Daikin India",
+      "expected_date": "2026-12-05",
+      "laydown_area": "Laydown Area B (Gate 1)",
+      "line_items": [
+        {"line": 1, "description": "Chiller 500 TR", "model": "Daikin DWSC-050", "qty": 1, "unit": "nos"}
+      ]
+    },
+    {
+      "po_id": "PO-1045",
+      "vendor": "Vertiv India",
+      "expected_date": "2026-12-06",
+      "laydown_area": "Laydown Area B (Gate 1)",
+      "line_items": [
+        {"line": 1, "description": "UPS 500 kVA", "model": "Vertiv EXL-500", "qty": 1, "unit": "nos"}
+      ]
+    }
+  ]
+}

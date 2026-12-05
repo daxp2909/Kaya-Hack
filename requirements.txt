@@ -1,0 +1,10 @@
+# SiteEye dependencies
+# Core (no API key needed for demo mode)
+mcp>=1.2.0,<2.0.0     # MCP server SDK (Amber calls SiteEye through this)
+
+# Vision models — install what you use; only one is needed for live mode
+anthropic>=0.40.0     # Claude vision (recommended)
+openai>=1.50.0        # GPT-4o vision (alternative)
+
+# Utilities
+python-dotenv>=1.0.0

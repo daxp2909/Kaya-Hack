@@ -1,0 +1,41 @@
+{
+  "project": "Project Alpha — Data Center, Mumbai",
+  "note": "Site plan: which equipment is planned for which room. Used by the placement check (verify_placement).",
+  "rooms": [
+    {
+      "room_id": "GEN-YARD",
+      "name": "Generator Yard (Ground Floor)",
+      "planned_equipment": [
+        {"description": "Diesel Generator 2000 kVA", "model": "Kirloskar KGC-2000", "qty": 1}
+      ]
+    },
+    {
+      "room_id": "L2-ELEC",
+      "name": "2nd Floor Electrical Room",
+      "planned_equipment": [
+        {"description": "Switchgear 11kV 2500A", "model": "Siemens 8DJ20", "qty": 2}
+      ]
+    },
+    {
+      "room_id": "L3-PLANT",
+      "name": "3rd Floor Plant Room",
+      "planned_equipment": [
+        {"description": "Chiller 300 TR", "model": "Daikin DWSC-030", "qty": 1}
+      ]
+    },
+    {
+      "room_id": "L4-PLANT",
+      "name": "4th Floor Plant Room",
+      "planned_equipment": [
+        {"description": "Chiller 500 TR", "model": "Daikin DWSC-050", "qty": 1}
+      ]
+    },
+    {
+      "room_id": "L2-UPS",
+      "name": "2nd Floor UPS Room",
+      "planned_equipment": [
+        {"description": "UPS 500 kVA", "model": "Vertiv EXL-500", "qty": 1}
+      ]
+    }
+  ]
+}

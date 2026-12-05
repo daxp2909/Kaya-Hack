@@ -1,0 +1,47 @@
+{
+  "project": "Project Alpha — Data Center, Mumbai",
+  "note": "Delivery records: what is expected to arrive, where, and against which PO. Used by the delivery check (verify_delivery).",
+  "deliveries": [
+    {
+      "delivery_id": "DLV-001",
+      "po_id": "PO-1042",
+      "expected_date": "2026-12-04",
+      "gate": "Gate 2",
+      "laydown_area": "Laydown Area A",
+      "expected_items": [
+        {"description": "Diesel Generator 2000 kVA", "model": "Kirloskar KGC-2000", "qty": 1},
+        {"description": "AMF Panel 2000 kVA", "model": "Kirloskar AMF-2000", "qty": 1}
+      ]
+    },
+    {
+      "delivery_id": "DLV-002",
+      "po_id": "PO-1043",
+      "expected_date": "2026-12-04",
+      "gate": "Gate 2",
+      "laydown_area": "Laydown Area A",
+      "expected_items": [
+        {"description": "Switchgear 11kV 2500A", "model": "Siemens 8DJ20", "qty": 2}
+      ]
+    },
+    {
+      "delivery_id": "DLV-003",
+      "po_id": "PO-1044",
+      "expected_date": "2026-12-05",
+      "gate": "Gate 1",
+      "laydown_area": "Laydown Area B",
+      "expected_items": [
+        {"description": "Chiller 500 TR", "model": "Daikin DWSC-050", "qty": 1}
+      ]
+    },
+    {
+      "delivery_id": "DLV-004",
+      "po_id": "PO-1045",
+      "expected_date": "2026-12-06",
+      "gate": "Gate 1",
+      "laydown_area": "Laydown Area B",
+      "expected_items": [
+        {"description": "UPS 500 kVA", "model": "Vertiv EXL-500", "qty": 1}
+      ]
+    }
+  ]
+}
