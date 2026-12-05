@@ -113,8 +113,25 @@ def describe_photo(photo_path: str | Path) -> tuple[list[dict], str, float]:
     # Demo mode: built-in scene description for the sample photos.
     items = DEMO_SCENES.get(path.name)
     if items is None:
+        # Uploads arrive as temp files with random names, so fall back to
+        # matching the image content against the bundled sample photos.
+        key = _match_sample_by_content(path)
+        if key is not None:
+            items = DEMO_SCENES[key]
+    if items is None:
         raise ValueError(
             f"No demo scene for '{path.name}' and no vision API key is set. "
             "Set ANTHROPIC_API_KEY or OPENAI_API_KEY to analyse new photos."
         )
     return items, "demo-mode", 0.0
+
+
+def _match_sample_by_content(path: Path) -> str | None:
+    """Identify which bundled sample photo an uploaded file is (demo mode)."""
+    import hashlib
+
+    target = hashlib.sha256(path.read_bytes()).hexdigest()
+    for sample in (Path(__file__).resolve().parent.parent / "data" / "photos").iterdir():
+        if sample.is_file() and hashlib.sha256(sample.read_bytes()).hexdigest() == target:
+            return sample.name
+    return None
