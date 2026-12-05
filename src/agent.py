@@ -11,10 +11,47 @@ model / cost / response-time metadata the hackathon requires.
 
 from __future__ import annotations
 
+import json
+import os
 import time
+import urllib.request
 
 from . import matcher, models
 from .vision import describe_photo
+
+
+def _log_report(report: dict) -> None:
+    """Optionally persist the report to Supabase (if configured).
+
+    Best-effort only: logging must never break or slow down verification.
+    Set SUPABASE_URL + SUPABASE_ANON_KEY (or SUPABASE_SERVICE_KEY) in .env
+    and run supabase/schema.sql once. Without them, this is a no-op.
+    """
+    url = os.environ.get("SUPABASE_URL")
+    key = os.environ.get("SUPABASE_SERVICE_KEY") or os.environ.get("SUPABASE_ANON_KEY")
+    if not url or not key:
+        return
+    try:
+        payload = {
+            "tool": report["tool"],
+            "verdict": report["verdict"],
+            "summary": report["summary"],
+            "report": report,
+        }
+        req = urllib.request.Request(
+            f"{url.rstrip('/')}/rest/v1/verification_reports",
+            data=json.dumps(payload).encode(),
+            headers={
+                "apikey": key,
+                "Authorization": f"Bearer {key}",
+                "Content-Type": "application/json",
+                "Prefer": "return=minimal",
+            },
+            method="POST",
+        )
+        urllib.request.urlopen(req, timeout=10)
+    except Exception:
+        pass  # never let logging break verification
 
 
 def _report(tool: str, verdict: str, items: list[dict], summary: str,

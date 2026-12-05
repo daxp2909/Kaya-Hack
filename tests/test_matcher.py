@@ -78,6 +78,28 @@ def test_correct_room_matches():
     assert matcher.verdict_for(items) == "MATCHED"
 
 
+
+def test_reports_log_hook_is_optional_and_safe():
+    """Verification must work with no Supabase env vars configured."""
+    import os
+    from src import agent
+
+    for var in ("SUPABASE_URL", "SUPABASE_ANON_KEY", "SUPABASE_SERVICE_KEY"):
+        os.environ.pop(var, None)
+
+    report = agent.verify_delivery("data/photos/photo_gate_switchgear.jpg", "DLV-002")
+    assert report["verdict"] == "MISMATCH"
+
+    # A bogus Supabase URL must never break a verification.
+    os.environ["SUPABASE_URL"] = "https://invalid.invalid"
+    os.environ["SUPABASE_ANON_KEY"] = "fake-key"
+    try:
+        report = agent.verify_delivery("data/photos/photo_gate_switchgear.jpg", "DLV-002")
+        assert report["verdict"] == "MISMATCH"
+    finally:
+        for var in ("SUPABASE_URL", "SUPABASE_ANON_KEY"):
+            os.environ.pop(var, None)
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for t in tests:
