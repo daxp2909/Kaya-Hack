@@ -161,10 +161,15 @@ siteeye/
 │   ├── models.py          # data loaders + report schema
 │   ├── vision.py          # photo -> observed equipment (Claude / GPT-4o / demo)
 │   ├── matcher.py         # observed vs expected -> verdicts (pure code)
-│   ├── agent.py           # verify_delivery / verify_placement
+│   ├── agent.py           # verify_delivery / verify_placement (+ optional Supabase log)
 │   └── mcp_server.py      # MCP tools for Amber
-└── demo/
-    └── run_demo.py        # four end-to-end scenarios
+├── demo/
+│   ├── run_demo.py        # four end-to-end scenarios
+│   └── amber_client.py    # Amber calling SiteEye over MCP
+├── supabase/
+│   └── schema.sql         # optional verification_reports table
+└── tests/
+    └── test_matcher.py    # unit tests for the matcher
 ```
 
 ## Why this fits Kaya
