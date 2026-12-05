@@ -72,10 +72,13 @@ pip install -r requirements.txt
 # 2. Run the four end-to-end scenarios (no API key needed)
 python demo/run_demo.py
 
-# 3. See Amber call SiteEye over MCP (the Kaya integration)
+# 3. Open the web UI — upload a photo, get the verdict card
+python -m src.webapp            # then open http://localhost:8000
+
+# 4. See Amber call SiteEye over MCP (the Kaya integration)
 python demo/amber_client.py
 
-# 4. Run the unit tests
+# 5. Run the unit tests
 python tests/test_matcher.py
 ```
 
@@ -162,7 +165,8 @@ siteeye/
 │   ├── vision.py          # photo -> observed equipment (Claude / GPT-4o / demo)
 │   ├── matcher.py         # observed vs expected -> verdicts (pure code)
 │   ├── agent.py           # verify_delivery / verify_placement (+ optional Supabase log)
-│   └── mcp_server.py      # MCP tools for Amber
+│   ├── mcp_server.py      # MCP tools for Amber
+│   └── webapp.py          # phone-style web UI (upload a photo -> verdict card)
 ├── demo/
 │   ├── run_demo.py        # four end-to-end scenarios
 │   └── amber_client.py    # Amber calling SiteEye over MCP
